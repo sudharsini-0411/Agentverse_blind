@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profiles",
+      "description": "User account details, accessibility settings, medical info, and saved locations",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "impairmentType": { "type": "string" },
+        "homeAddress": { "type": "string" },
+        "workAddress": { "type": "string" },
+        "bloodType": { "type": "string" },
+        "emergencyMedicalInfo": { "type": "string" },
+        "settings": { "type": "object" },
+        "pairedDevices": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "emergency_contacts": {
+      "title": "Emergency Contacts",
+      "description": "User designated emergency contacts for SOS broadcast",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "relation": { "type": "string" },
+        "phone": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "isPrimary": { "type": "boolean" }
+      },
+      "required": ["userId", "name", "phone"]
+    },
+    "navigation_history": {
+      "title": "Navigation History",
+      "description": "Past routes navigated by user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "destination": { "type": "string" },
+        "startLocation": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "distanceMeters": { "type": "number" },
+        "obstaclesEncountered": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "destination"]
+    }
+  }
+}

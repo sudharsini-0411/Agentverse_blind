@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Atkinson Hyperlegible', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Accessibility font size scaling classes */
+.font-scale-normal {
+  font-size: 1rem;
+}
+.font-scale-large {
+  font-size: 1.15rem;
+}
+.font-scale-xlarge {
+  font-size: 1.3rem;
+}
+
+/* High Contrast Mode Override */
+.high-contrast {
+  --bg-main: #000000;
+  --text-main: #ffffff;
+  --accent-blue: #00e5ff;
+  --accent-yellow: #ffea00;
+  --card-bg: #111111;
+  --border-color: #ffffff;
+}
+
+.high-contrast body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-main) !important;
+}
+
+.high-contrast button {
+  border: 2px solid #ffffff !important;
+}
+
+.high-contrast .card-element {
+  background-color: #000000 !important;
+  border: 2px solid #00e5ff !important;
+}
+
+/* Pulse radar effect */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s infinite ease-in-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.5);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.8);
+}
+
+/* ── Global Voice Assistant animations ─────────────────────────── */
+
+/* Sound wave bars for active listening state */
+@keyframes voice-wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50%       { transform: scaleY(1.0); }
+}
+
+.voice-wave-bar {
+  display: inline-block;
+  width: 3px;
+  height: 16px;
+  background: currentColor;
+  border-radius: 2px;
+  animation: voice-wave 0.8s ease-in-out infinite;
+}
+.voice-wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.voice-wave-bar:nth-child(3) { animation-delay: 0.30s; }
+.voice-wave-bar:nth-child(4) { animation-delay: 0.45s; }
+
+/* Panel slide-in from bottom */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+/* Glow pulse for emergency / active states */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(52, 211, 153, 0.4); }
+  50%       { box-shadow: 0 0 22px rgba(52, 211, 153, 0.8); }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 1.5s ease-in-out infinite;
+}
